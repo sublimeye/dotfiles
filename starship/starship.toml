@@ -1,0 +1,31 @@
+# ~/.config/starship.toml
+#   docs: https://starship.rs/config/
+#   see what's firing in the current dir with:  starship explain
+
+# ── Disabled ────────────────────────────────────────────────────────────────
+[battery]
+# The original "[WARN] Unable to access battery information: AppleRawMaxCapacity"
+# came from starship 1.16.0 (Dec 2023) reading an IOKit key that macOS 27 no
+# longer publishes. Upgrading to 1.26.0 fixed that at the source -- this is now
+# just a preference: the default only renders below 10%, and this machine lives
+# on AC, so the module would print nothing anyway. Flip to false to get it back.
+disabled = true
+
+[gcloud]
+# The google-cloud-sdk this pointed at is gone (~/Downloads/google-cloud-sdk),
+# but stale creds in ~/.config/gcloud made this print your email address on
+# every single prompt. Off.
+disabled = true
+
+# ── Kept, lightly tuned ─────────────────────────────────────────────────────
+[git_status]
+# default shells out a lot in big repos; keep it but don't count every file
+ignore_submodules = true
+
+[cmd_duration]
+min_time = 2000
+format = "took [$duration]($style) "
+
+# ── Notes ───────────────────────────────────────────────────────────────────
+# [golang] is intentionally NOT disabled: it only appears in Go projects.
+# If it shows up in $HOME that's because of a stray ~/w4go.go file.
